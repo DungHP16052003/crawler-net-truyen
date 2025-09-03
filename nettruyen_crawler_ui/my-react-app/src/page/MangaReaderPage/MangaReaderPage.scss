@@ -1,0 +1,639 @@
+// ✅ THIẾT KẾ MỚI: Webtoon/Scroll Style cho Manga Reader
+
+.manga-reader-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+
+  // ✅ THÊM CLASS MỚI: Webtoon style
+  &.webtoon-style {
+    .reader-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      padding-left: 80px; // Để chỗ cho page navigator
+      
+      @media (max-width: 768px) {
+        padding-left: 20px;
+      }
+    }
+  }
+
+  // Header
+  .reader-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      .back-btn {
+        padding: 8px 16px;
+        background: #6366f1;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: #4f46e5;
+          transform: translateY(-2px);
+        }
+      }
+
+      .manga-info {
+        .manga-title {
+          font-size: 18px;
+          font-weight: 700;
+          color: #1f2937;
+          margin: 0 0 2px 0;
+        }
+
+        .chapter-title {
+          font-size: 14px;
+          color: #6b7280;
+          margin: 0;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      .page-indicator {
+        background: rgba(99, 102, 241, 0.1);
+        padding: 8px 16px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 600;
+        color: #6366f1;
+        border: 2px solid rgba(99, 102, 241, 0.2);
+
+        .current-page {
+          font-size: 16px;
+          color: #4f46e5;
+        }
+
+        .divider {
+          color: #9ca3af;
+        }
+
+        .total-pages {
+          color: #6b7280;
+        }
+      }
+
+      .fullscreen-btn {
+        padding: 10px;
+        background: rgba(99, 102, 241, 0.1);
+        border: 2px solid rgba(99, 102, 241, 0.2);
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba(99, 102, 241, 0.2);
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+
+  // ✅ THÊM MỚI: Page Navigator (thanh điều hướng bên trái)
+  .page-navigator {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    max-height: 60vh;
+    width: 50px;
+
+    @media (max-width: 768px) {
+      display: none; // Ẩn trên mobile
+    }
+
+    .navigator-content {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 10px 5px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      .page-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        max-height: 50vh;
+        overflow-y: auto;
+        scrollbar-width: thin;
+
+        &::-webkit-scrollbar {
+          width: 3px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: rgba(99, 102, 241, 0.3);
+          border-radius: 2px;
+        }
+
+        .page-nav-btn {
+          width: 35px;
+          height: 28px;
+          border: none;
+          background: rgba(99, 102, 241, 0.1);
+          color: #6366f1;
+          border-radius: 6px;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          border: 1px solid transparent;
+
+          &:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateX(3px);
+          }
+
+          &.active {
+            background: #6366f1;
+            color: white;
+            border-color: #4f46e5;
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+          }
+        }
+      }
+    }
+  }
+
+  // ✅ CONTAINER MỚI: Tất cả ảnh trong một danh sách dọc
+  .manga-pages-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+    min-height: 100vh;
+
+    .manga-page-item {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .page-number-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: 600;
+        z-index: 10;
+        backdrop-filter: blur(5px);
+      }
+
+      .manga-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: scale(1.02);
+        }
+
+        // ✅ QUAN TRỌNG: Đảm bảo ảnh không bị vỡ
+        max-width: 100%;
+        object-fit: contain;
+        background: #f8fafc;
+      }
+    }
+
+    .no-images {
+      text-align: center;
+      padding: 50px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      color: white;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      p {
+        font-size: 18px;
+        margin: 0;
+        opacity: 0.8;
+      }
+    }
+  }
+
+  // ✅ NAVIGATION CHAPTER MỚI: Ở cuối trang
+  .chapter-navigation-bottom {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    margin-top: 40px;
+    padding: 30px 20px;
+    border-radius: 20px 20px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.1);
+
+    .chapter-nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 30px;
+      align-items: center;
+
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .chapter-nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 25px;
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 15px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        &.prev-chapter {
+          justify-self: start;
+        }
+
+        &.next-chapter {
+          justify-self: end;
+        }
+
+        .nav-arrow {
+          font-size: 20px;
+          font-weight: 700;
+        }
+
+        .nav-text {
+          display: flex;
+          flex-direction: column;
+
+          .nav-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+
+          .nav-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 2px;
+          }
+        }
+      }
+
+      .current-chapter-info {
+        text-align: center;
+        padding: 20px;
+        background: rgba(99, 102, 241, 0.1);
+        border-radius: 15px;
+        border: 2px solid rgba(99, 102, 241, 0.2);
+
+        .chapter-complete {
+          h3 {
+            color: #4f46e5;
+            font-size: 16px;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+          }
+
+          p {
+            color: #6b7280;
+            margin: 0 0 10px 0;
+            font-weight: 500;
+          }
+
+          .chapter-stats {
+            font-size: 12px;
+            color: #9ca3af;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 5px 10px;
+            border-radius: 10px;
+            display: inline-block;
+          }
+        }
+      }
+    }
+  }
+
+  // ✅ FULLSCREEN MODE
+  &.fullscreen {
+    .page-navigator,
+    .reader-instructions {
+      display: none;
+    }
+
+    .reader-content {
+      padding-left: 20px;
+    }
+
+    .fullscreen-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      pointer-events: none;
+
+      .fullscreen-header {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: auto;
+
+        .fs-manga-info {
+          display: flex;
+          flex-direction: column;
+
+          .fs-manga-title {
+            font-size: 14px;
+            font-weight: 600;
+          }
+
+          .fs-chapter-title {
+            font-size: 12px;
+            opacity: 0.8;
+          }
+        }
+
+        .fs-page-info {
+          background: rgba(255, 255, 255, 0.2);
+          padding: 5px 12px;
+          border-radius: 12px;
+          font-size: 12px;
+          font-weight: 600;
+        }
+
+        .fs-exit-btn {
+          background: rgba(255, 255, 255, 0.2);
+          border: none;
+          color: white;
+          width: 35px;
+          height: 35px;
+          border-radius: 50%;
+          cursor: pointer;
+          font-size: 16px;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+          }
+        }
+      }
+    }
+  }
+
+  // ✅ THÊM MỚI: Scroll to top button
+  .scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    z-index: 80;
+
+    &:hover {
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      bottom: 20px;
+      right: 20px;
+      width: 45px;
+      height: 45px;
+      font-size: 18px;
+    }
+  }
+
+  // ✅ THÊM MỚI: Reader instructions
+  .reader-instructions {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 12px;
+    z-index: 70;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+
+    p {
+      margin: 0;
+      opacity: 0.9;
+    }
+  }
+
+  // Loading và Error states
+  .loading, .error {
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 18px;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    margin: 50px auto;
+    max-width: 500px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .error {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #6366f1;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+    }
+  }
+
+  // ✅ RESPONSIVE DESIGN
+  @media (max-width: 1024px) {
+    .manga-pages-container .manga-page-item {
+      max-width: 90%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .reader-header {
+      padding: 10px 15px;
+
+      .header-left {
+        gap: 10px;
+
+        .manga-info .manga-title {
+          font-size: 16px;
+        }
+
+        .manga-info .chapter-title {
+          font-size: 12px;
+        }
+      }
+
+      .header-right .page-indicator {
+        padding: 6px 12px;
+        font-size: 14px;
+      }
+
+      .header-right .fullscreen-btn {
+        padding: 8px;
+        font-size: 16px;
+      }
+    }
+
+    .manga-pages-container {
+      padding: 15px 0;
+      gap: 8px;
+
+      .manga-page-item {
+        border-radius: 8px;
+
+        &:hover {
+          transform: none;
+        }
+
+        .manga-image:hover {
+          transform: none;
+        }
+
+        .page-number-badge {
+          top: 10px;
+          left: 10px;
+          padding: 4px 8px;
+          font-size: 11px;
+        }
+      }
+    }
+
+    .chapter-navigation-bottom {
+      padding: 20px 15px;
+      margin-top: 20px;
+
+      .chapter-nav-container .chapter-nav-btn {
+        padding: 15px 20px;
+        
+        .nav-arrow {
+          font-size: 16px;
+        }
+
+        .nav-text .nav-title {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .reader-header .header-left .back-btn {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+
+    .manga-pages-container .manga-page-item {
+      margin: 0 10px;
+    }
+
+    .chapter-navigation-bottom .chapter-nav-container {
+      gap: 15px;
+
+      .chapter-nav-btn {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .current-chapter-info {
+        padding: 15px;
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+.home-page {
+  min-height: calc(100vh - 120px);
+  padding: 20px 0;
+}
+
+.main-content {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.content-area {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .home-page {
+    padding: 10px 0;
+  }
+
+  .main-content {
+    gap: 20px;
+  }
+}

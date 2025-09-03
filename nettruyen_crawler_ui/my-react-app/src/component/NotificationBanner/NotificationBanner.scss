@@ -1,0 +1,67 @@
+.notification-banner {
+  background-color: #3b82f6;
+  color: white;
+  padding: 12px 0;
+  margin-bottom: 20px;
+
+  .banner-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .banner-icon {
+    flex-shrink: 0;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #ef4444;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .banner-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.4;
+
+    strong {
+      color: #fbbf24;
+    }
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 768px) {
+  .notification-banner {
+    .banner-text {
+      font-size: 12px;
+    }
+  }
+}
